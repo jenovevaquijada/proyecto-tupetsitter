@@ -1,0 +1,30 @@
+<div class="page-header text-center py-5" style="background-color: #f8f4fb;">
+    <div class="container">
+        <h1 class="display-4 fw-bold" style="color: #7a5c91;">Contacto</h1>
+        <p class="lead text-muted">¿Tienes alguna pregunta? ¡Estamos aquí para ayudarte!</p>
+    </div>
+</div>
+
+<div class="contact-card">
+    <form action="/contacto" method="POST">
+        <div class="form-row">
+            <div class="form-group" style="flex: 1;">
+                <label>Nombre</label>
+                <input type="text" name="nombre" placeholder="Tu nombre">
+            </div>
+            <div class="form-group" style="flex: 1;">
+                <label>Correo electrónico</label>
+                <input type="email" name="email" placeholder="tu@email.com">
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Mensaje</label>
+            <textarea name="mensaje" rows="4" placeholder="¿En qué podemos ayudarte?"></textarea>
+        </div>
+
+        <button type="submit" class="btn-purple" style="width: 100%; border: none;">
+            Enviar Mensaje
+        </button>
+    </form>
+</div>

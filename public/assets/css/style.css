@@ -1,0 +1,965 @@
+:root {
+    --primary: #7a5c91;   
+    --primary-hover: #5e4671;
+    --primary-light: #f4effa;
+    --secondary: #b8a2cc;  
+    --light-bg: #fdfbff;
+    --white: #ffffff;
+    --dark-text: #333333;
+    --transition: 0.3s ease;
+    --shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    --shadow-hover: 0 8px 25px rgba(122, 92, 145, 0.15);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; 
+}
+.page-header {
+    padding: 40px 0; 
+    background-color: #fdf8ff;
+    text-align: center;
+    color: var(--primary);
+}
+
+/* Ajusta el tamaño de todos los títulos de cabecera */
+.page-header h1 {
+    font-size: 2.5rem; /* Tamaño grande y legible */
+    font-weight: 700;   /* Grosor de la fuente */
+    color: #7a5c91;    /* El color morado de tu marca */
+    margin-bottom: 10px;
+    letter-spacing: -1px; /* Opcional: hace el título más compacto */
+}
+
+/* Ajusta el texto que acompaña al título */
+.page-header p {
+    font-size: 1.2rem;
+    color: #666;
+}
+
+body {
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--light-bg);
+    color: var(--dark-text);
+    line-height: 1.6;
+    overflow-x: hidden; 
+}
+
+ul { list-style: none; }
+a { text-decoration: none; transition: var(--transition); color: inherit; }
+img { max-width: 100%; display: block; height: auto; }
+
+/* Pre-bar*/
+.promo-bar {
+    background-color: var(--secondary);
+    color: var(--white);
+    text-align: center;
+    padding: 10px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+}
+
+/* Navbar */
+/* Navbar - Versión Corregida */
+.nav-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between; /* Logo a la izq, wrapper a la derecha */
+    background-color: var(--primary);
+    padding: 10px 5%;
+    color: var(--white);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: var(--shadow);
+    min-height: 70px; /* Un poco más de altura para que respire */
+}
+
+/* El Wrapper ahora se expande para manejar el centrado */
+.nav-menu-wrapper {
+    display: flex;
+    align-items: center;
+    flex: 1; /* Ocupa todo el espacio restante */
+}
+
+.nav-logo {
+    max-height: 45px;
+    width: auto;
+    flex-shrink: 0; /* Evita que el logo se achique */
+    margin-right: 20px;
+}
+
+/* LINKS CENTRALES: Aquí está la magia del centrado */
+.nav-links {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+    margin: 0 auto; /* EMPUJA TODO PARA QUE QUEDE AL CENTRO */
+    list-style: none;
+}
+
+.nav-links a {
+    color: var(--white);
+    font-weight: 500;
+    font-size: 1rem;
+    position: relative;
+}
+
+.nav-links a:after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -5px;
+    left: 0;
+    background-color: var(--white);
+    transition: var(--transition);
+}
+
+.nav-links a:hover:after {
+    width: 100%;
+}
+
+/* ACCIONES (Login, Registro y Carrito) */
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-shrink: 0; /* Evita que los botones se deformen */
+}
+
+/* Ajuste del botón carrito para que combine con tus botones lila */
+.cart-btn {
+    display: flex;
+    align-items: center;
+    background-color: var(--white);
+    padding: 8px 18px;
+    border-radius: 25px;
+    color: var(--primary); 
+    cursor: pointer;
+    transition: var(--transition);
+    border: 2px solid transparent;
+    font-weight: 600;
+}
+
+.cart-btn:hover {
+    background-color: var(--primary-hover);
+    color: var(--white);
+    border: 2px solid var(--white);
+    transform: translateY(-2px);
+}
+
+.material-symbols-outlined {
+    font-size: 20px;
+    margin-right: 5px;
+}
+
+/* Carrito y Login */
+.btn-login {
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--white);
+    padding: 5px 10px;
+    transition: var(--transition);
+    border: 1px solid var(--primary);
+    padding: 6px 15px;
+    border-radius: 20px;
+}
+
+.btn-login:hover {
+    background-color: var(--primary-hover);
+    color: var(--white);
+    border: 1px solid var(--primary-hover);
+}
+
+.btn-signup {
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--white);
+    padding: 5px 10px;
+    transition: var(--transition);
+    border: 1px solid var(--white);
+    padding: 6px 15px;
+    border-radius: 20px;
+}
+
+.btn-signup:hover {
+    background-color: var(--white);
+    color: var(--primary);
+}
+
+/* Carrusel Y Hero - Versión Final */
+.hero-carousel {
+    position: relative;
+    height: 500px;
+    width: 100%;
+    overflow: hidden;
+    background-color: var(--secondary);
+    display: block; /* Cambiado de flex para evitar conflictos de alineación */
+}
+
+.carousel-inner {
+    display: flex;
+    width: 300%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1; /* Capa inferior */
+    transition: transform 0.6s ease-in-out;
+}
+
+/*.carousel-item {
+    flex: 0 0 33.3333%;
+    width: 33.3333%;
+    height: 100%;
+}*/
+
+.carousel-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.hero-content {
+    position: absolute;
+    top: 50%;
+    left: 8%;
+    transform: translateY(-50%);
+    z-index: 5; /* Capa media */
+    max-width: 600px;
+}
+
+.carousel-control {
+    position: absolute;
+    z-index: 20;
+    background: rgba(122, 92, 145, 0.3); 
+    color: var(--white);
+    border: none;
+    padding: 15px;
+    border-radius: 50%;
+    cursor: pointer;
+    top: 50%;
+    transform: translateY(-50%);
+    transition: var(--transition);
+}
+
+.carousel-control:hover {
+    background: var(--primary);
+}
+
+.prev { left: 30px; }
+.next { right: 30px; }
+
+/* Media Query para corregir el Hero en móvil */
+@media (max-width: 768px) {
+    .hero-carousel { height: 350px; padding-left: 5%; }
+    .hero-content h1 { font-size: 2.5rem; }
+}
+
+/* Botón Lila Redondeado */
+.btn-purple {
+    background: var(--primary);
+    color: var(--white);
+    text-align: center;
+    border: none;
+    padding: 15px 35px;
+    border-radius: 30px; /* Redondeado total */
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 1rem;
+    display: inline-block;
+    transition: var(--transition);
+    box-shadow: 0 4px 6px rgba(122, 92, 145, 0.2);
+}
+
+.btn-purple:hover {
+    background: var(--primary-hover);
+    transform: translateY(-2px);
+    border-radius: 30px;
+    box-shadow: 0 6px 12px rgba(122, 92, 145, 0.3);
+}
+
+/* Tarjetas de Producto */
+.card {
+    background: var(--white);
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+    text-align: center;
+    transition: var(--transition);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-hover);
+}
+
+.card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+/* Servicios (Círculos) */
+.services-section {
+    padding: 80px 5%;
+    text-align: center;
+}
+
+.services-title {
+    color: var(--primary);
+    font-size: 2.8rem;
+    font-weight: 800;
+    margin-bottom: 50px;
+}
+
+.services-grid {
+    display: flex;
+    justify-content: center; 
+    gap: 50px;  
+    flex-wrap: wrap;
+    margin-top: 40px;
+}
+/* Servicios */
+.circle-container {
+    width: 300px;        
+    height: 300px;        
+    border-radius: 50%;
+    overflow: hidden;
+    border: 10px solid var(--primary-light); 
+    box-shadow: var(--shadow);
+    margin: 0 auto 20px;
+    transition: var(--transition);
+    aspect-ratio: 1 / 1;
+}
+
+.circle-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.circle-container:hover {
+    transform: scale(1.05);
+    border-color: var(--secondary);
+}
+
+/* Tienda */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Grid Tienda */
+.shop-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 30px;
+    padding: 60px 5%; /* Esto le da aire a los lados y arriba */
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Contenedor Card */
+.product-card {
+    background-color: #f9f9f9;
+    border: 1px solid #eee;
+    border-radius: 8px;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Imagen Producto */
+.product-image-wrap {
+    width: 100%;
+    height: 250px; 
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #fff;
+}
+
+.product-image-wrap img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+/* Espaciado del texto */
+.product-content {
+    padding: 1.5rem;
+    text-align: left; 
+}
+
+.product-content h3 {
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+    color: #333;
+}
+
+.product-content .description {
+    font-size: 0.9rem;
+    color: #666;
+    margin-bottom: 1rem;
+}
+
+.product-content .price-text {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #222;
+    margin-bottom: 1rem;
+}
+
+/* Botón estilizado */
+.btn-add-cart {
+    background-color: #7d5e9b; 
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 600;
+    width: fit-content;
+}
+
+.btn-add-cart:hover {
+    background-color: #6a4d87;
+}
+
+/* Filtro de búsqueda */
+.filters-container {
+    margin: 30px 0;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    padding: 10px 25px;
+    border: 2px solid #7a5c91;
+    background-color: transparent;
+    color: #7a5c91;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.filter-btn:hover {
+    background-color: #f3ebf7;
+}
+
+.filter-btn.active {
+    background-color: #7a5c91;
+    color: white;
+    box-shadow: 0 4px 10px rgba(122, 92, 145, 0.3);
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Newsletter */
+.newsletter-content {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-end; 
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+.newsletter-form {
+    display: flex;
+    gap: 10px;
+    align-items: flex-end;
+}
+
+/* Botón Suscribirse */
+.btn-purple-news {
+    background-color: var(--primary) !important;
+    color: white !important;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    height: 45px; 
+    cursor: pointer;
+}
+
+/* Footer */
+.footer-content {
+    background-color: #7a5c91 !important;
+    color: white !important;
+    padding: 60px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    width: 100%;
+}
+
+.footer-logo {
+    display: flex;           
+    justify-content: center; 
+    align-items: center;  
+    width: 100%;          
+    text-align: center; 
+}
+
+.footer-logo img {
+    height: 30px;
+    margin-bottom: 20px;
+    filter: brightness(0) invert(1); 
+    display: block;
+}
+
+.footer-socials {
+    display: flex;
+    justify-content: center;
+    gap: 25px; 
+    margin-bottom: 20px;
+}
+
+.social-icon {
+    color: white; 
+    font-size: 1.5rem; 
+    transition: transform 0.3s ease, color 0.3s ease;
+    text-decoration: none;
+}
+
+.social-icon:hover {
+    transform: translateY(-5px);
+    color: var(--secondary);
+}
+
+.footer-copy {
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+/* Formulario de Contacto */
+.contact-card {
+    max-width: 600px;
+    margin: 40px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    position: relative;
+}
+
+.form-group {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 5px;
+}
+
+.form-group input, 
+.form-group textarea,
+.input-group input {
+    width: 100%;
+    padding: 12px 15px;
+    border: 2px solid #eee;
+    border-radius: 10px;
+    font-size: 1rem;
+    transition: var(--transition);
+}
+
+.form-group input:focus, 
+.form-group textarea:focus {
+    border-color: var(--primary); 
+    outline: none;
+    background-color: var(--white);
+}
+
+.form-row {
+    display: flex;
+    gap: 20px;
+}
+
+/* Media Queries */
+@media (max-width: 768px) {
+    .nav-container {
+        flex-direction: column;
+        gap: 15px;
+        padding: 20px;
+    }
+
+    .tienda-container {
+        grid-template-columns: 1fr;
+    }
+
+    .newsletter-form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
+
+@media (max-width: 600px) {
+    .form-row {
+        flex-direction: column; 
+        gap: 0;
+    }
+}
+
+/* Media Query para corregir el Navbar en tablet/móvil */
+@media (max-width: 992px) {
+    /* 1. Ajuste del Contenedor */
+    .nav-container {
+        padding: 15px 5%;
+        position: relative;
+    }
+
+    /* 2. El Menú Desplegable */
+    .nav-menu-wrapper {
+        display: none; 
+        flex-direction: column;
+        position: absolute;
+        top: 100%; /* Aparece justo debajo del nav */
+        left: 0;
+        width: 100%;
+        background-color: var(--primary);
+        padding: 30px 20px;
+        gap: 25px;
+        z-index: 1000;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .nav-menu-wrapper.is-active {
+        display: flex; /* Se muestra al hacer click */
+    }
+
+    /* 3. Los Links */
+    .nav-links {
+        flex-direction: column;
+        gap: 20px;
+        width: 100%;
+        text-align: center;
+    }
+
+    .nav-links a {
+        font-size: 1.1rem;
+        display: block;
+        width: 100%;
+    }
+
+    /* 4. Las Acciones (Login, Registro, Carrito) */
+    .nav-actions {
+        flex-direction: column;
+        width: 100%;
+        gap: 15px;
+        padding-top: 20px;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    /* Arreglo para que los botones no ocupen todo el ancho de forma fea */
+    .btn-login, .btn-signup, .cart-btn {
+        width: 80%; /* No ocupan el 100% para que no se vean gigantes */
+        max-width: 300px;
+        margin: 0 auto;
+        justify-content: center;
+        text-align: center;
+    }
+
+    .btn-signup {
+        border: 2px solid var(--white);
+        padding: 10px;
+    }
+
+    .cart-btn {
+        padding: 12px;
+    }
+}
+
+.nav-toggle {
+    display: none; /* Se activa en el media query */
+    flex-direction: column;
+    justify-content: space-around;
+    width: 30px;
+    height: 25px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+}
+
+.nav-toggle span {
+    width: 30px;
+    height: 3px;
+    background-color: var(--white);
+    border-radius: 10px;
+    transition: all 0.3s linear;
+}
+
+@media (max-width: 992px) {
+    .nav-toggle {
+        display: flex;
+    }
+}
+
+/* En escritorio ocultamos el botón */
+@media (min-width: 993px) {
+    .nav-toggle {
+        display: none;
+    }
+}
+
+@media (max-width: 768px) {
+    .carousel-img {
+        height: 300px;    /* Altura más baja para móviles */
+    }
+}
+
+.booking-section {
+    background-color: var(--primary-light);
+    padding: 60px 0;
+    border-radius: 20px;
+    margin: 40px auto;
+    max-width: 800px;
+}
+
+.booking-form {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+}
+
+.booking-form label {
+    font-weight: 600;
+    color: var(--primary);
+    margin-bottom: 8px;
+    display: block;
+}
+
+/* Botón Flotante de WhatsApp */
+.whatsapp-float {
+    position: fixed;
+    width: 60px;
+    height: 60px;
+    bottom: 40px;
+    right: 40px;
+    background-color: #25d366; /* Verde oficial de WhatsApp */
+    color: #fff;
+    border-radius: 50px;
+    text-align: center;
+    font-size: 35px;
+    box-shadow: 2px 2px 10px rgba(0,0,0,0.2);
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.whatsapp-float:hover {
+    transform: scale(1.1);
+    color: #fff;
+    background-color: #128c7e;
+}
+
+/* Tooltip (el mensajito que aparece al lado) */
+.tooltip-text {
+    position: absolute;
+    right: 70px;
+    background-color: var(--primary);
+    color: white;
+    padding: 8px 15px;
+    border-radius: 10px;
+    font-size: 14px;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.3s;
+    font-weight: 500;
+}
+
+.whatsapp-float:hover .tooltip-text {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Efecto de pulsación para llamar la atención */
+@keyframes pulse-whatsapp {
+    0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.5); }
+    70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+}
+
+.whatsapp-float {
+    animation: pulse-whatsapp 2s infinite;
+}
+
+/* Ajuste para móvil para que no tape contenido importante */
+@media (max-width: 768px) {
+    .whatsapp-float {
+        width: 50px;
+        height: 50px;
+        bottom: 20px;
+        right: 20px;
+        font-size: 30px;
+    }
+    .tooltip-text { display: none; } /* Ocultamos el texto en móvil por espacio */
+}
+
+/* Blog */
+.blog-card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.blog-card:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--shadow-hover);
+}
+
+.blog-img-wrapper {
+    position: relative;
+    height: 200px;
+}
+
+.blog-img-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.blog-category {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: var(--primary);
+    color: white;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.blog-body {
+    padding: 20px;
+}
+
+.blog-body h3 {
+    color: var(--primary);
+    font-size: 1.25rem;
+    margin: 10px 0;
+}
+
+.read-more {
+    color: var(--secondary);
+    text-decoration: none;
+    font-weight: 700;
+    margin-top: auto;
+}
+
+.post-detail-container {
+    padding-bottom: 60px;
+}
+
+.post-header {
+    padding: 60px 0 30px;
+    text-align: center;
+}
+
+.back-link {
+    display: inline-block;
+    margin-bottom: 20px;
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.post-tag {
+    display: block;
+    color: var(--secondary);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.post-meta {
+    margin-top: 15px;
+    color: #888;
+    font-size: 0.9rem;
+}
+
+.post-featured-image {
+    width: 100%;
+    max-height: 500px;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 40px;
+}
+
+.post-featured-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.post-content {
+    max-width: 800px; /* Ancho óptimo para lectura */
+    margin: 0 auto;
+    line-height: 1.8;
+    font-size: 1.15rem;
+    color: var(--dark-text);
+}
+
+.post-cta {
+    max-width: 800px;
+    margin: 60px auto 0;
+    background-color: var(--primary-light);
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+}
+
+.admin-card {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.admin-card .form-label {
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.admin-card .form-control:focus {
+    border-color: var(--secondary);
+    box-shadow: 0 0 0 0.25rem rgba(184, 162, 204, 0.25);
+}

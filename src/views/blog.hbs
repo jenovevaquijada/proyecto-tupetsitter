@@ -1,0 +1,48 @@
+<div class="page-header">
+    <h1>Blog de Huellitas</h1>
+    <p>Consejos, historias y tips para el bienestar de tu mascota</p>
+</div>
+
+<div class="container my-5">
+    <div class="row" id="blog-container">
+        <div class="col-md-4 mb-4">
+            <article class="blog-card">
+                <div class="blog-img-wrapper">
+                    <img src="/assets/img/blog1.jpg" alt="Tips de cuidado">
+                    <span class="blog-category">Tips</span>
+                </div>
+                <div class="blog-body">
+                    <small>26 de Marzo, 2026</small>
+                    <h3>5 Tips para un paseo perfecto</h3>
+                    <p>Descubre qué llevar y cómo manejar la energía de tu perro durante las caminatas...</p>
+                    <a href="/blog/paseo-perfecto" class="read-more">Leer más →</a>
+                </div>
+            </article>
+        </div>
+        </div>
+</div>
+
+<div class="row">
+    {{#if posts.length}}
+        {{#each posts}}
+        <div class="col-md-4 mb-4">
+            <article class="blog-card">
+                <div class="blog-img-wrapper">
+                    <img src="{{this.imagen_url}}" alt="{{this.titulo}}">
+                    <span class="blog-category">{{this.categoria}}</span>
+                </div>
+                <div class="blog-body">
+                    <small>{{this.fecha}}</small>
+                    <h3>{{this.titulo}}</h3>
+                    <p>{{this.resumen}}</p>
+                    <a href="/blog/{{this.id}}" class="read-more">Leer más →</a>
+                </div>
+            </article>
+        </div>
+        {{/each}}
+    {{else}}
+        <div class="col-12 text-center">
+            <p>Aún no hay huellitas escritas. ¡Vuelve pronto!</p>
+        </div>
+    {{/if}}
+</div>

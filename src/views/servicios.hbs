@@ -1,0 +1,77 @@
+<div class="page-header text-center py-5" style="background-color: #f8f4fb;">
+    <div class="container">
+        <h1 class="display-4 fw-bold" style="color: #7a5c91;">Nuestros Servicios</h1>
+        <p class="lead text-muted">Soluciones a medida para el bienestar de tu mascota.</p>
+    </div>
+</div>
+
+<section id="servicios" class="container mt-5">
+  <div class="row g-4">
+    <div class="col-12 col-md-6 col-lg-4">
+      <div class="card h-100 border-0 shadow-sm text-center p-3">
+      <div class="circle-container">
+        <img src="/assets/img/catsitter-01.jpeg" class="card-img-top rounded" alt="Catsitter">
+      </div>
+        <div class="card-body">
+          <h4 class="card-title">Catsitter</h4>
+          <p class="card-text">Cuidamos a tu gatito en su propio hogar, respetando su territorio y rutinas.</p>
+        </div>  
+      </div>                
+    </div>
+    <div class="col-12 col-md-6 col-lg-4">
+      <div class="card h-100 border-0 shadow-sm text-center p-3"> 
+        <div class="circle-container">
+           <img src="/assets/img/dogsitter-01.jpeg" class="card-img-top rounded" alt="Dogsitter">
+        </div>
+        <div class="card-body">
+          <h4 class="card-title">Dogsitter</h4>
+          <p class="card-text">Lo cuidamos en su hogar o en nuestra guardería con supervisión constante.</p>
+        </div>  
+      </div>                
+    </div>
+    <div class="col-12 col-md-6 col-lg-4">
+      <div class="card h-100 border-0 shadow-sm text-center p-3">  
+        <div class="circle-container">
+          <img src="/assets/img/paseoperro-01.jpeg" class="card-img-top rounded" alt="Paseo">
+        </div>
+        <div class="card-body">
+          <h4 class="card-title">Paseo para perros</h4>
+          <p class="card-text">¿Sin tiempo? ¡Nosotras paseamos a tu perrito de forma segura!</p>
+        </div>  
+      </div>                
+    </div>
+    <hr class="my-5" style="border-top: 2px solid #e2d5ec;">
+  </div>
+</section>
+
+<section class="booking-section">
+    <div class="container">
+        <h2 class="text-center">Agenda un Servicio</h2>
+        <form id="booking-form" class="booking-form">
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label>¿Qué servicio buscas?</label>
+                    <select class="form-select" id="service-type" required>
+                        <option value="dogsitting">Dogsitting (Cuidado de Perros)</option>
+                        <option value="paseo">Paseo de Perros</option>
+                        <option value="catsitting">Catsitting (Cuidado de Gatos)</option>
+                        <option value="guarderia">Guardería de día</option>
+                        <option value="guarderia">Cuidado de noche</option>
+                    </select>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label>Fecha</label>
+                    <input type="date" class="form-control" id="booking-date" required>
+                </div>
+
+                <div class="col-md-12 mb-3">
+                    <label>Cuéntanos sobre tu mascota (Nombre, raza, temperamento)</label>
+                    <textarea class="form-control" id="pet-info" rows="3" placeholder="Ej: Toby, Golden Retriever, muy juguetón..."></textarea>
+                </div>
+
+                <button type="submit" class="btn-signup w-100">Solicitar Reserva</button>
+            </div>
+        </form>
+    </div>
+</section>

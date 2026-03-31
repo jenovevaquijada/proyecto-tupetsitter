@@ -1,0 +1,60 @@
+<div class="page-header">
+    <h1>Tu Carrito de Compras</h1>
+    <p>Revisa tus productos antes de finalizar la compra</p>
+</div>
+
+<section class="container mt-5 mb-5">
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="card p-4 shadow-sm border-0">
+                <table class="table align-middle" id="cart-table">
+                    <thead style="color: var(--primary);">
+                        <tr>
+                            <th>Producto</th>
+                            <th>Precio</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="cart-items">
+                        </tbody>
+                </table>
+                <div id="empty-cart-msg" class="text-center py-4 d-none">
+                    <span class="material-symbols-outlined" style="font-size: 4rem; color: var(--secondary);">shopping_cart_off</span>
+                    <p class="mt-2">Tu carrito está vacío.</p>
+                    <a href="/tienda" class="btn-purple">Ir a la tienda</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card p-4 shadow-sm border-0" style="background-color: var(--primary-light);">
+                <h3 style="color: var(--primary);">Resumen</h3>
+                <hr>
+                <div class="d-flex justify-content-between mb-3">
+                    <span>Total:</span>
+                    <strong id="cart-total" style="font-size: 1.5rem;">$ 0</strong>
+                </div>
+                <button class="btn-purple w-100" id="checkout-btn">Finalizar Pedido</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script id="cart-item-template" type="text/x-handlebars-template">
+    \{{#each items}}
+    <tr>
+        <td>
+            <div class="d-flex align-items-center">
+                <img src="\{{this.image_url}}" alt="\{{this.name}}" style="width: 50px; height: 50px; object-fit: cover; border-radius: 8px; margin-right: 15px;">
+                <span class="fw-bold">\{{this.name}}</span>
+            </div>
+        </td>
+        <td>$\{{this.price}}</td>
+        <td>
+            <button class="btn btn-outline-danger btn-sm" onclick="removeFromCart(\{{this.id}})">
+                <span class="material-symbols-outlined" style="font-size: 18px;">delete</span>
+            </button>
+        </td>
+    </tr>
+    \{{/each}}
+</script>

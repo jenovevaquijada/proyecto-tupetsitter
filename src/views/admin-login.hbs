@@ -1,0 +1,18 @@
+<div class="container my-5 d-flex justify-content-center">
+    <div class="login-card p-4 shadow" style="max-width: 400px; width: 100%; border-radius: 15px;">
+        <h3 class="text-center color-primary">Acceso Administrador</h3>
+        <p class="text-center small">Ingresa tus credenciales para gestionar Tu Petsitter</p>
+        
+        <form action="/admin-login" method="POST">
+            <div class="mb-3">
+                <label class="form-label">Usuario</label>
+                <input type="text" name="user" class="form-control" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Contraseña</label>
+                <input type="password" name="pass" class="form-control" required>
+            </div>
+            <button type="submit" class="btn-signup w-100">Entrar al Panel</button>
+        </form>
+    </div>
+</div>

@@ -1,0 +1,43 @@
+
+{{#if query.newProduct}}
+<div class="alert alert-success alert-dismissible fade show" role="alert">
+    <strong>¡Éxito!</strong> El nuevo producto ya está disponible para tus clientes.
+    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+</div>
+{{/if}}
+
+<div class="page-header text-center py-5" style="background-color: #f8f4fb;">
+    <div class="container">
+        <h1 class="display-4 fw-bold" style="color: #7a5c91;">Nuestra Tienda</h1>
+        <p class="lead text-muted">Todo lo que tu mascota necesita, a un clic de distancia.</p>
+    </div>
+</div>
+
+<div class="container">
+    <div class="filters-container">
+        <button class="filter-btn active" data-category="all">Todos</button>
+        <button class="filter-btn" data-category="perro">Perros</button>
+        <button class="filter-btn" data-category="gato">Gatos</button>
+        <button class="filter-btn" data-category="accesorios">Accesorios</button>
+    </div>
+
+<div id="product-list" class="shop-grid">
+    </div>
+
+<script id="product-template" type="text/x-handlebars-template">
+    \{{#each products}}
+    <div class="product-card" data-category="\{{this.category}}">
+        <div class="product-image-wrap">
+            <img src="\{{this.image_url}}" alt="\{{this.name}}">
+        </div>
+        <div class="product-content">
+            <h3>\{{this.name}}</h3>
+            <p class="description">\{{this.description}}</p>
+            <p class="price-text">$\{{this.price}}</p>
+            <button class="btn-add-cart" onclick="addToCart('\{{this.id}}')">
+                Agregar al carrito
+            </button>
+        </div>
+    </div>
+    \{{/each}}
+</script>

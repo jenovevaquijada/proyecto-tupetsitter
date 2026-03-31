@@ -1,0 +1,26 @@
+<div class="container mt-5">
+    <div class="card">
+        <div class="card-body">
+            <h5 class="card-title">Subir imagen de producto</h5>
+            <p class="text-muted">Imagen.jpg (JPG, PNG: máx. 2 MB) [cite: 88]</p>
+            
+            <form id="upload-form">
+                <div class="mb-3">
+                    <input class="form-control" type="file" id="imagenInput" name="imagen" accept="image/png, image/jpeg" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Subir [cite: 90]</button>
+            </form>
+
+            <div id="upload-result" class="mt-4 d-none">
+                <div class="alert alert-success d-flex align-items-center">
+                    <span class="badge bg-success me-2">OK [cite: 89]</span>
+                    <div>
+                        <strong>Archivo recibido:</strong> [cite: 91]<br>
+                        <small id="original-name"></small><br>
+                        <small id="saved-path"></small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

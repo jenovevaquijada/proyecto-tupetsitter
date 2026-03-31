@@ -1,0 +1,50 @@
+<div class="container my-5">
+    <div class="admin-card">
+        <h2 class="text-center mb-4"><i class="fa-solid fa-cart-plus"></i> Gestionar Inventario de Tienda</h2>
+        
+        <form action="/admin/nuevo-producto" method="POST">
+            <div class="mb-3">
+                <label class="form-label">Nombre del Producto</label>
+                <input type="text" name="nombre" class="form-control" placeholder="Ej: Correa de Cuero Reforzada" required>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Precio ($)</label>
+                    <input type="number" name="precio" class="form-control" placeholder="9990" required>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Stock Inicial</label>
+                    <input type="number" name="stock" class="form-control" placeholder="20" required>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Categoría</label>
+                    <select name="categoria" class="form-select">
+                        <option value="Accesorios">Accesorios</option>
+                        <option value="Alimentación">Alimentación</option>
+                        <option value="Juguetes">Juguetes</option>
+                        <option value="Higiene">Higiene</option>
+                    </select>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">URL de la Imagen</label>
+                    <input type="text" name="imagen_url" class="form-control" placeholder="/assets/img/productos/correa.jpg">
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Descripción del Producto</label>
+                <textarea name="descripcion" class="form-control" rows="4" placeholder="Describe los beneficios, materiales y tallas..."></textarea>
+            </div>
+
+            <button type="submit" class="btn-signup w-100">Agregar Producto a la Tienda</button>
+        </form>
+        
+        <div class="text-center mt-3">
+            <a href="/admin/nuevo-post" class="text-muted small">Ir a Gestionar Blog</a>
+        </div>
+    </div>
+</div>

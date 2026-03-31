@@ -1,0 +1,33 @@
+<article class="post-detail-container">
+    <header class="post-header">
+        <div class="container">
+            <a href="/blog" class="back-link">← Volver al Blog</a>
+            <span class="post-tag">{{post.categoria}}</span>
+            <h1>{{post.titulo}}</h1>
+            <div class="post-meta">
+                <span><i class="fa-regular fa-calendar"></i> {{post.fecha}}</span>
+                <span><i class="fa-regular fa-user"></i> Por Tu Petsitter</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="post-featured-image">
+            <img src="{{post.imagen_url}}" alt="{{post.titulo}}">
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="post-content">
+            {{{post.contenido}}} 
+            </div>
+    </div>
+    
+    <div class="container">
+        <div class="post-cta">
+            <h3>¿Necesitas ayuda con tu mascota?</h3>
+            <p>Agenda un paseo o una sesión de cuidado ahora mismo.</p>
+            <a href="/servicios" class="btn-signup">Ver Servicios</a>
+        </div>
+    </div>
+</article>

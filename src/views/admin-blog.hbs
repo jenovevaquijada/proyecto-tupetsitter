@@ -1,0 +1,40 @@
+<div class="container my-5">
+    <div class="admin-card">
+        <h2 class="text-center mb-4"><i class="fa-solid fa-pen-nib"></i> Nuevo Artículo para el Blog</h2>
+        
+        <form action="/admin/nuevo-post" method="POST">
+            <div class="mb-3">
+                <label class="form-label">Título del Artículo</label>
+                <input type="text" name="titulo" class="form-control" placeholder="Ej: 5 consejos para el primer paseo" required>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Categoría</label>
+                    <select name="categoria" class="form-select">
+                        <option value="Consejos">Consejos</option>
+                        <option value="Salud">Salud</option>
+                        <option value="Historias">Historias</option>
+                        <option value="Servicios">Servicios</option>
+                    </select>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">URL de la Imagen</label>
+                    <input type="text" name="imagen_url" class="form-control" placeholder="/assets/img/blog/foto.jpg">
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Resumen corto (aparece en la lista)</label>
+                <textarea name="resumen" class="form-control" rows="2" maxlength="200"></textarea>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Contenido Completo (puedes usar etiquetas HTML)</label>
+                <textarea name="contenido" class="form-control" rows="10" required></textarea>
+            </div>
+
+            <button type="submit" class="btn-signup w-100">Publicar en el Blog</button>
+        </form>
+    </div>
+</div>
